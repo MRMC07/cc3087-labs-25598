@@ -1,3 +1,13 @@
+/*
+Al momento de quitar lo que es el weight de la columna, esta pues deja de ocupar
+el espacio sobrantel lo que puede que haga que la miniatura quede más separada o puede que el contenido
+ no se acomode de una forma correcta.
+
+El componente recibe lo que es un Modifier porque así la pantalla que lo utiliza puede
+decidir lo que es el espacio y los márgenes. Haciendo que al final este mismo componente pueda
+usarse en diferentes pantallas.
+*/
+
 package com.example.lab05feedarticulos.ui.screens
 
 import androidx.compose.foundation.layout.Column
