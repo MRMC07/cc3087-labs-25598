@@ -1,27 +1,33 @@
 package com.example.lab05feedarticulos.data
 
-import com.example.lab05feedarticulos.model.Articulo
+import com.example.lab05feedarticulos.model.Article
 
 val articulos = listOf(
-    Articulo(
-        autor = "Valentina Mazariegos",
-        titulo = "Cómo hacer ejercicio desde casa",
-        extracto = "Consejos sencillos motivarte y hacer ejercicio todos los días desde casa",
-        minutosLectura = 5,
-        fecha = "14 ago"
+    Article(
+        author = "Valentina Mazariegos",
+        title = "Cómo hacer ejercicio desde casa",
+        excerpt = "Consejos sencillos para motivarte y hacer ejercicio todos los días desde casa",
+        readingMinutes = 5,
+        date = "14 ago",
+        isAuthorFollowed = true,
+        isFeatured = true
     ),
-    Articulo(
-        autor = "Diego Villatoro",
-        titulo = "La importancia de dormir",
-        extracto = "Por qué dormir y recuperar energía puede mejorar tu rendimiento.",
-        minutosLectura = 6,
-        fecha = "5 ago"
+    Article(
+        author = "Diego Villatoro",
+        title = "La importancia de dormir",
+        excerpt = "Por qué dormir y recuperar energía puede mejorar tu rendimiento.",
+        readingMinutes = 6,
+        date = "5 ago",
+        isAuthorFollowed = false,
+        isFeatured = false
     ),
-    Articulo(
-        autor = "Ana Escobar",
-        titulo = "La importancia de comer sano",
-        extracto = "La comida puede impactar más de lo que creemos.",
-        minutosLectura = 4,
-        fecha = "2 ago"
+    Article(
+        author = "Ana Escobar",
+        title = "La importancia de comer sano",
+        excerpt = "La comida puede impactar más de lo que creemos.",
+        readingMinutes = 4,
+        date = "2 ago",
+        isAuthorFollowed = true,
+        isFeatured = false
     )
 )
