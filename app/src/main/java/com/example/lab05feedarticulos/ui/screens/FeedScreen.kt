@@ -40,23 +40,27 @@ fun FeedScreen(
     articulos: List<Article>,
     modifier: Modifier = Modifier
 ) {
+    // Estado de la pestaña seleccionada
     var selectedTab by rememberSaveable {
         mutableStateOf("Para ti")
     }
 
+    // Estado del texto de búsqueda
     var searchText by rememberSaveable {
         mutableStateOf("")
     }
 
+    // Estado del filtro de lecturas cortas
     var shortReads by rememberSaveable {
         mutableStateOf(false)
     }
 
-    // PRUEBA C: rememberSaveable
+    // Estado de los aplausos
     var applause by rememberSaveable {
         mutableStateOf(0)
     }
 
+    // Lista de artículos que se muestran
     val articulosFiltrados = articulos.filter { articulo ->
 
         val coincideBusqueda =
@@ -76,6 +80,41 @@ fun FeedScreen(
         coincideBusqueda && coincideDuracion && coincidePestana
     }
 
+    // Se envían los valores al contenido y se reciben los eventos
+    FeedContent(
+        articulosFiltrados = articulosFiltrados,
+
+        searchText = searchText,
+        onSearchTextChange = { searchText = it },
+
+        shortReads = shortReads,
+        onShortReadsChange = { shortReads = it },
+
+        selectedTab = selectedTab,
+        onTabSelected = { selectedTab = it },
+
+        applause = applause,
+        onApplaud = {
+            applause++
+        },
+
+        modifier = modifier
+    )
+}
+
+@Composable
+fun FeedContent(
+    articulosFiltrados: List<Article>,
+    searchText: String,
+    onSearchTextChange: (String) -> Unit,
+    shortReads: Boolean,
+    onShortReadsChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applause: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier.padding(horizontal = 16.dp)
     ) {
@@ -86,13 +125,13 @@ fun FeedScreen(
 
         TabsRow(
             selectedTab = selectedTab,
-            onTabSelected = { selectedTab = it },
+            onTabSelected = onTabSelected,
             modifier = Modifier.padding(vertical = 12.dp)
         )
 
         TextField(
             value = searchText,
-            onValueChange = { searchText = it },
+            onValueChange = onSearchTextChange,
             label = {
                 Text("Buscar por título o autor")
             },
@@ -109,7 +148,7 @@ fun FeedScreen(
             Row {
                 Switch(
                     checked = shortReads,
-                    onCheckedChange = { shortReads = it }
+                    onCheckedChange = onShortReadsChange
                 )
 
                 Text(
@@ -134,7 +173,7 @@ fun FeedScreen(
             modifier = Modifier
                 .padding(vertical = 8.dp)
                 .clickable {
-                    applause++
+                    onApplaud()
                 },
             fontSize = 14.sp
         )
@@ -174,6 +213,32 @@ fun FeedScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun FeedScreenPreview() {
-    FeedScreen(articulos)
+fun FeedContentPreview() {
+    FeedContent(
+        articulosFiltrados = articulos.take(3),
+        searchText = articulos.firstOrNull()?.title ?: "",
+        onSearchTextChange = {},
+        shortReads = false,
+        onShortReadsChange = {},
+        selectedTab = "Para ti",
+        onTabSelected = {},
+        applause = 3,
+        onApplaud = {}
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FeedContentEmptyPreview() {
+    FeedContent(
+        articulosFiltrados = emptyList(),
+        searchText = "No existe",
+        onSearchTextChange = {},
+        shortReads = false,
+        onShortReadsChange = {},
+        selectedTab = "Para ti",
+        onTabSelected = {},
+        applause = 3,
+        onApplaud = {}
+    )
 }
